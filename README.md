@@ -47,7 +47,10 @@ src/
 └── utils/                # Fungsi utilitas (formatRupiah, dll.)
 ```
 
-Untuk penjelasan lengkap mengenai struktur folder dan pemetaan file untuk keperluan sidang skripsi, silakan baca [Dokumentasi Struktur Project](docs/PROJECT_STRUCTURE.md) dan [Matriks Hak Akses Pengguna](docs/ROLE_MATRIX.md).
+Untuk penjelasan lengkap mengenai struktur folder, diagram alir, dan pemetaan file untuk keperluan sidang skripsi, silakan baca:
+- [Dokumentasi Lengkap Struktur & Alur Sistem (System Flow)](docs/STRUKTUR_DAN_ALUR_SISTEM.md)
+- [Dokumentasi Singkat Struktur Project & Panduan Sidang](docs/PROJECT_STRUCTURE.md)
+- [Matriks Hak Akses Pengguna (Role Matrix)](docs/ROLE_MATRIX.md)
 
 ---
 
