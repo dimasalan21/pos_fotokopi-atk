@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { formatRupiah } from "@/utils/format";
 import type { PosProductItem } from "@/features/pos/constants/posData";
 import { quickItems } from "@/features/pos/constants/posData";
 
@@ -65,7 +66,7 @@ export function PosProductGrid({ onAddToCart }: PosProductGridProps) {
             </div>
             <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100">
               <span className="text-xs font-extrabold text-slate-900">
-                Rp {item.price.toLocaleString("id-ID")}
+                {formatRupiah(item.price)}
               </span>
               <span className="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition">
                 <Icon name="plus" size={14} />

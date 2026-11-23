@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { formatRupiah } from "@/utils/format";
 
 export interface CartItem {
   id: number;
@@ -68,7 +69,7 @@ export function PosCart({ cart, onUpdateQty, onResetCart, onCheckoutSuccess }: P
                 <div className="flex-1 pr-2">
                   <p className="text-xs font-bold text-slate-800">{item.name}</p>
                   <p className="text-[11px] text-slate-500">
-                    @ Rp {item.price.toLocaleString("id-ID")}
+                    @ {formatRupiah(item.price)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -96,15 +97,15 @@ export function PosCart({ cart, onUpdateQty, onResetCart, onCheckoutSuccess }: P
       <div className="border-t border-slate-100 pt-4 space-y-3">
         <div className="flex justify-between text-xs text-slate-500">
           <span>Subtotal</span>
-          <span>Rp {subtotal.toLocaleString("id-ID")}</span>
+          <span>{formatRupiah(subtotal)}</span>
         </div>
         <div className="flex justify-between text-xs text-slate-500">
           <span>PPN (11%)</span>
-          <span>Rp {tax.toLocaleString("id-ID")}</span>
+          <span>{formatRupiah(tax)}</span>
         </div>
         <div className="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-200 pt-2">
           <span>Total Pembayaran</span>
-          <span className="text-blue-600">Rp {total.toLocaleString("id-ID")}</span>
+          <span className="text-blue-600">{formatRupiah(total)}</span>
         </div>
 
         {/* Payment Method Selector */}

@@ -1,4 +1,5 @@
 import type { StockItem } from "@/features/inventory/constants/inventoryData";
+import { formatRupiah } from "@/utils/format";
 
 export interface StockTableProps {
   items: readonly StockItem[];
@@ -34,10 +35,10 @@ export function StockTable({ items, onEditItem, onRestockItem }: StockTableProps
                   </span>
                 </td>
                 <td className="py-3 px-4 text-right text-slate-600">
-                  Rp {item.buy.toLocaleString("id-ID")}
+                  {formatRupiah(item.buy)}
                 </td>
                 <td className="py-3 px-4 text-right font-bold text-slate-900">
-                  Rp {item.sell.toLocaleString("id-ID")}
+                  {formatRupiah(item.sell)}
                 </td>
                 <td className="py-3 px-4 text-center font-bold text-slate-800">{item.stock}</td>
                 <td className="py-3 px-4 text-center">

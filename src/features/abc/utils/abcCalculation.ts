@@ -8,6 +8,7 @@
  */
 
 import type { AbcRawItem, AbcClassifiedItem } from "@/features/abc/constants/abcData";
+import { formatRupiah } from "@/utils/format";
 
 export function calculateAbcClassification(items: readonly AbcRawItem[]): AbcClassifiedItem[] {
   // 1. Urutkan item berdasarkan nilai pemakaian terbesar (descending)
@@ -43,7 +44,7 @@ export function calculateAbcClassification(items: readonly AbcRawItem[]): AbcCla
       rank: index + 1,
       name: item.name,
       cls,
-      value: `Rp ${item.annualValue.toLocaleString("id-ID")}`,
+      value: formatRupiah(item.annualValue),
       cumPct: `${cumPctNumber}%`,
       rec,
     };
