@@ -1,4 +1,4 @@
-import type { StockItem } from '@/features/inventory/constants/inventoryData';
+import type { StockItem } from "@/features/inventory/constants/inventoryData";
 
 export interface StockTableProps {
   items: readonly StockItem[];
@@ -34,20 +34,20 @@ export function StockTable({ items, onEditItem, onRestockItem }: StockTableProps
                   </span>
                 </td>
                 <td className="py-3 px-4 text-right text-slate-600">
-                  Rp {item.buy.toLocaleString('id-ID')}
+                  Rp {item.buy.toLocaleString("id-ID")}
                 </td>
                 <td className="py-3 px-4 text-right font-bold text-slate-900">
-                  Rp {item.sell.toLocaleString('id-ID')}
+                  Rp {item.sell.toLocaleString("id-ID")}
                 </td>
                 <td className="py-3 px-4 text-center font-bold text-slate-800">{item.stock}</td>
                 <td className="py-3 px-4 text-center">
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                      item.status === 'Aman'
-                        ? 'bg-emerald-100 text-emerald-700'
-                        : item.status === 'Menipis'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-rose-100 text-rose-700'
+                      item.status === "Aman"
+                        ? "bg-emerald-100 text-emerald-700"
+                        : item.status === "Menipis"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-rose-100 text-rose-700"
                     }`}
                   >
                     {item.status}

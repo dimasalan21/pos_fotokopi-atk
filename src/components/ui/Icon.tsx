@@ -1,5 +1,5 @@
-import React from 'react';
-import type { IconName } from '@/types/icons';
+import React from "react";
+import type { IconName } from "@/types/icons";
 
 const iconPaths: Record<IconName, React.ReactNode> = {
   grid: (
@@ -141,7 +141,7 @@ export interface IconProps {
   className?: string;
 }
 
-export function Icon({ name, size = 20, className = '' }: IconProps) {
+export function Icon({ name, size = 20, className = "" }: IconProps) {
   return (
     <svg
       width={size}

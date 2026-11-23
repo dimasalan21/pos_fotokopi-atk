@@ -1,6 +1,6 @@
-import type { MenuLabel } from '@/types/navigation';
-import { menu } from '@/types/navigation';
-import { Icon } from '@/components/ui/Icon';
+import type { MenuLabel } from "@/types/navigation";
+import { menu } from "@/types/navigation";
+import { Icon } from "@/components/ui/Icon";
 
 export interface SidebarProps {
   active: MenuLabel;
@@ -41,7 +41,9 @@ export function Sidebar({ active, onChange, onCloseMobile }: SidebarProps) {
 
         {/* Navigation Section */}
         <div className="mb-2 px-3">
-          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Menu Utama</p>
+          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            Menu Utama
+          </p>
         </div>
         <nav className="space-y-1">
           {menu.map((item) => {
@@ -55,22 +57,28 @@ export function Sidebar({ active, onChange, onCloseMobile }: SidebarProps) {
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-semibold'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/30 font-semibold"
+                    : "text-slate-300 hover:text-white hover:bg-slate-800/80"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     name={item.icon}
                     size={19}
-                    className={isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-400 transition-colors'}
+                    className={
+                      isActive
+                        ? "text-white"
+                        : "text-slate-400 group-hover:text-blue-400 transition-colors"
+                    }
                   />
                   <span>{item.label}</span>
                 </div>
                 {item.badge ? (
                   <span
                     className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                      isActive ? 'bg-white text-blue-700' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                      isActive
+                        ? "bg-white text-blue-700"
+                        : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                     }`}
                   >
                     {item.badge}
@@ -96,7 +104,9 @@ export function Sidebar({ active, onChange, onCloseMobile }: SidebarProps) {
             Panduan lengkap penggunaan TokoKu dan sistem inventaris.
           </p>
           <button
-            onClick={() => alert('Pusat Bantuan: Buka dokumentasi dan panduan TokoKu ATK & Fotokopi.')}
+            onClick={() =>
+              alert("Pusat Bantuan: Buka dokumentasi dan panduan TokoKu ATK & Fotokopi.")
+            }
             className="w-full py-1.5 px-3 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-blue-300 hover:text-blue-200 text-xs font-semibold transition border border-slate-600/50 flex items-center justify-center gap-1.5"
           >
             <span>Pusat Bantuan</span>
@@ -119,7 +129,7 @@ export function Sidebar({ active, onChange, onCloseMobile }: SidebarProps) {
           </div>
           <button
             aria-label="Pengaturan profil"
-            onClick={() => alert('Profil: Andi Setiawan (Pemilik Toko). Status: Admin Utama.')}
+            onClick={() => alert("Profil: Andi Setiawan (Pemilik Toko). Status: Admin Utama.")}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/60 transition"
           >
             <Icon name="more" size={17} />

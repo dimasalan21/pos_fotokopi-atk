@@ -1,4 +1,4 @@
-import type { TransactionItem } from '@/features/finance/constants/financeData';
+import type { TransactionItem } from "@/features/finance/constants/financeData";
 
 export interface CashflowListProps {
   transactions: readonly TransactionItem[];
@@ -19,14 +19,17 @@ export function CashflowList({ transactions: txs, onAddTransaction }: CashflowLi
       </div>
       <div className="divide-y divide-slate-100">
         {txs.map((t) => (
-          <div key={t.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition">
+          <div
+            key={t.id}
+            className="p-4 flex items-center justify-between hover:bg-slate-50 transition"
+          >
             <div className="flex items-center gap-3">
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs ${
-                  t.type === 'in' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'
+                  t.type === "in" ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"
                 }`}
               >
-                {t.type === 'in' ? '↓' : '↑'}
+                {t.type === "in" ? "↓" : "↑"}
               </div>
               <div>
                 <p className="font-semibold text-xs text-slate-800">{t.desc}</p>
@@ -38,10 +41,10 @@ export function CashflowList({ transactions: txs, onAddTransaction }: CashflowLi
             <div className="text-right">
               <p
                 className={`font-extrabold text-xs ${
-                  t.type === 'in' ? 'text-emerald-600' : 'text-rose-600'
+                  t.type === "in" ? "text-emerald-600" : "text-rose-600"
                 }`}
               >
-                {t.type === 'in' ? '+' : '-'} {t.amount}
+                {t.type === "in" ? "+" : "-"} {t.amount}
               </p>
             </div>
           </div>

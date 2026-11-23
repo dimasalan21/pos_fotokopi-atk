@@ -1,4 +1,4 @@
-import type { StaffUser } from '@/features/users/constants/userData';
+import type { StaffUser } from "@/features/users/constants/userData";
 
 export interface UserTableProps {
   users: readonly StaffUser[];
@@ -26,9 +26,9 @@ export function UserTable({ users, onManageUser }: UserTableProps) {
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">
                       {s.name
-                        .split(' ')
+                        .split(" ")
                         .map((n) => n[0])
-                        .join('')}
+                        .join("")}
                     </div>
                     <span className="font-bold text-slate-800">{s.name}</span>
                   </div>

@@ -1,5 +1,5 @@
-import { Icon } from '@/components/ui/Icon';
-import { topProducts } from '@/features/dashboard/constants/dashboardData';
+import { Icon } from "@/components/ui/Icon";
+import { topProducts } from "@/features/dashboard/constants/dashboardData";
 
 export interface TopProductsTableProps {
   onViewAll: () => void;
@@ -40,16 +40,16 @@ export function TopProductsTable({ onViewAll, onNewSale }: TopProductsTableProps
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                          item.tone === 'blue'
-                            ? 'bg-blue-50 text-blue-600'
-                            : item.tone === 'violet'
-                            ? 'bg-violet-50 text-violet-600'
-                            : item.tone === 'amber'
-                            ? 'bg-amber-50 text-amber-600'
-                            : 'bg-emerald-50 text-emerald-600'
+                          item.tone === "blue"
+                            ? "bg-blue-50 text-blue-600"
+                            : item.tone === "violet"
+                              ? "bg-violet-50 text-violet-600"
+                              : item.tone === "amber"
+                                ? "bg-amber-50 text-amber-600"
+                                : "bg-emerald-50 text-emerald-600"
                         }`}
                       >
-                        <Icon name={index === 1 || index === 3 ? 'file' : 'box'} size={16} />
+                        <Icon name={index === 1 || index === 3 ? "file" : "box"} size={16} />
                       </div>
                       <div>
                         <p className="font-semibold text-slate-800 text-xs">{item.name}</p>
@@ -65,7 +65,9 @@ export function TopProductsTable({ onViewAll, onNewSale }: TopProductsTableProps
                   </td>
                   <td className="py-3 px-3 text-right">
                     <span className="font-bold text-slate-900">{item.value}</span>
-                    <span className="text-[10px] text-emerald-600 block font-medium">Margin Baik</span>
+                    <span className="text-[10px] text-emerald-600 block font-medium">
+                      Margin Baik
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -76,10 +78,7 @@ export function TopProductsTable({ onViewAll, onNewSale }: TopProductsTableProps
 
       <div className="pt-3 border-t border-slate-100 mt-2 flex items-center justify-between text-xs text-slate-500">
         <span>Menampilkan 4 produk unggulan</span>
-        <button
-          onClick={onNewSale}
-          className="font-semibold text-blue-600 hover:text-blue-700"
-        >
+        <button onClick={onNewSale} className="font-semibold text-blue-600 hover:text-blue-700">
           + Buat Penjualan Baru
         </button>
       </div>

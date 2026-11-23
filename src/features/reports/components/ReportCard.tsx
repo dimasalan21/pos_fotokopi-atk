@@ -1,5 +1,5 @@
-import { Icon } from '@/components/ui/Icon';
-import type { ReportTypeItem } from '@/features/reports/constants/reportData';
+import { Icon } from "@/components/ui/Icon";
+import type { ReportTypeItem } from "@/features/reports/constants/reportData";
 
 export interface ReportCardProps {
   report: ReportTypeItem;

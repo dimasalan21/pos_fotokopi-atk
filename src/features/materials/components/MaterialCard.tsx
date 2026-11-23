@@ -1,4 +1,4 @@
-import type { MaterialItem } from '@/features/materials/constants/materialData';
+import type { MaterialItem } from "@/features/materials/constants/materialData";
 
 export interface MaterialCardProps {
   material: MaterialItem;
@@ -14,7 +14,7 @@ export function MaterialCard({ material: m }: MaterialCardProps) {
         </div>
         <span
           className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-            m.percent > 70 ? 'bg-rose-100 text-rose-700' : 'bg-blue-100 text-blue-700'
+            m.percent > 70 ? "bg-rose-100 text-rose-700" : "bg-blue-100 text-blue-700"
           }`}
         >
           {m.percent}% Terpakai
@@ -25,7 +25,7 @@ export function MaterialCard({ material: m }: MaterialCardProps) {
       <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-500 ${
-            m.percent > 70 ? 'bg-rose-500' : 'bg-blue-600'
+            m.percent > 70 ? "bg-rose-500" : "bg-blue-600"
           }`}
           style={{ width: `${m.percent}%` }}
         />

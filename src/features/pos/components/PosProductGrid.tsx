@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
-import type { PosProductItem } from '@/features/pos/constants/posData';
-import { quickItems } from '@/features/pos/constants/posData';
+import { useState } from "react";
+import { Icon } from "@/components/ui/Icon";
+import type { PosProductItem } from "@/features/pos/constants/posData";
+import { quickItems } from "@/features/pos/constants/posData";
 
 export interface PosProductGridProps {
   onAddToCart: (item: PosProductItem) => void;
 }
 
 export function PosProductGrid({ onAddToCart }: PosProductGridProps) {
-  const [searchPOS, setSearchPOS] = useState('');
+  const [searchPOS, setSearchPOS] = useState("");
 
   const filteredItems = quickItems.filter((i) =>
-    i.name.toLowerCase().includes(searchPOS.toLowerCase())
+    i.name.toLowerCase().includes(searchPOS.toLowerCase()),
   );
 
   return (
@@ -30,7 +30,7 @@ export function PosProductGrid({ onAddToCart }: PosProductGridProps) {
           {searchPOS && (
             <button
               type="button"
-              onClick={() => setSearchPOS('')}
+              onClick={() => setSearchPOS("")}
               className="text-slate-400 hover:text-slate-600"
             >
               <Icon name="x" size={16} />
@@ -39,7 +39,7 @@ export function PosProductGrid({ onAddToCart }: PosProductGridProps) {
         </div>
         <button
           type="button"
-          onClick={() => alert('Scanner barcode aktif.')}
+          onClick={() => alert("Scanner barcode aktif.")}
           className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-2 transition shrink-0"
         >
           <Icon name="grid" size={16} />
@@ -65,7 +65,7 @@ export function PosProductGrid({ onAddToCart }: PosProductGridProps) {
             </div>
             <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100">
               <span className="text-xs font-extrabold text-slate-900">
-                Rp {item.price.toLocaleString('id-ID')}
+                Rp {item.price.toLocaleString("id-ID")}
               </span>
               <span className="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition">
                 <Icon name="plus" size={14} />

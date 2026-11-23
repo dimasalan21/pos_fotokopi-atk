@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
+import { useState } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 export interface CartItem {
   id: number;
@@ -15,13 +15,8 @@ export interface PosCartProps {
   onCheckoutSuccess: () => void;
 }
 
-export function PosCart({
-  cart,
-  onUpdateQty,
-  onResetCart,
-  onCheckoutSuccess,
-}: PosCartProps) {
-  const [paymentMethod, setPaymentMethod] = useState<'Tunai' | 'QRIS' | 'Transfer'>('Tunai');
+export function PosCart({ cart, onUpdateQty, onResetCart, onCheckoutSuccess }: PosCartProps) {
+  const [paymentMethod, setPaymentMethod] = useState<"Tunai" | "QRIS" | "Transfer">("Tunai");
   const [receiptSuccess, setReceiptSuccess] = useState(false);
 
   const subtotal = cart.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
@@ -30,7 +25,7 @@ export function PosCart({
 
   const handleCheckout = () => {
     if (cart.length === 0) {
-      alert('Keranjang kasir masih kosong!');
+      alert("Keranjang kasir masih kosong!");
       return;
     }
     setReceiptSuccess(true);
@@ -73,7 +68,7 @@ export function PosCart({
                 <div className="flex-1 pr-2">
                   <p className="text-xs font-bold text-slate-800">{item.name}</p>
                   <p className="text-[11px] text-slate-500">
-                    @ Rp {item.price.toLocaleString('id-ID')}
+                    @ Rp {item.price.toLocaleString("id-ID")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -101,28 +96,28 @@ export function PosCart({
       <div className="border-t border-slate-100 pt-4 space-y-3">
         <div className="flex justify-between text-xs text-slate-500">
           <span>Subtotal</span>
-          <span>Rp {subtotal.toLocaleString('id-ID')}</span>
+          <span>Rp {subtotal.toLocaleString("id-ID")}</span>
         </div>
         <div className="flex justify-between text-xs text-slate-500">
           <span>PPN (11%)</span>
-          <span>Rp {tax.toLocaleString('id-ID')}</span>
+          <span>Rp {tax.toLocaleString("id-ID")}</span>
         </div>
         <div className="flex justify-between text-base font-extrabold text-slate-900 border-t border-slate-200 pt-2">
           <span>Total Pembayaran</span>
-          <span className="text-blue-600">Rp {total.toLocaleString('id-ID')}</span>
+          <span className="text-blue-600">Rp {total.toLocaleString("id-ID")}</span>
         </div>
 
         {/* Payment Method Selector */}
         <div className="grid grid-cols-3 gap-2 pt-2">
-          {(['Tunai', 'QRIS', 'Transfer'] as const).map((method) => (
+          {(["Tunai", "QRIS", "Transfer"] as const).map((method) => (
             <button
               key={method}
               type="button"
               onClick={() => setPaymentMethod(method)}
               className={`py-1.5 rounded-lg text-xs font-semibold border transition ${
                 paymentMethod === method
-                  ? 'bg-blue-50 border-blue-600 text-blue-700'
-                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                  ? "bg-blue-50 border-blue-600 text-blue-700"
+                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
               }`}
             >
               {method}

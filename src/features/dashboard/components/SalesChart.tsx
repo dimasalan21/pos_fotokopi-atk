@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Icon } from '@/components/ui/Icon';
-import { sales } from '@/features/dashboard/constants/dashboardData';
+import { useState } from "react";
+import { Icon } from "@/components/ui/Icon";
+import { sales } from "@/features/dashboard/constants/dashboardData";
 
 export interface SalesChartProps {
   onViewReport: () => void;
@@ -19,7 +19,9 @@ export function SalesChart({ onViewReport }: SalesChartProps) {
               Minggu ke-4 Juni
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">Performa omzet mingguan toko ATK & Fotokopi</p>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Performa omzet mingguan toko ATK & Fotokopi
+          </p>
         </div>
         <button
           onClick={onViewReport}
@@ -65,9 +67,7 @@ export function SalesChart({ onViewReport }: SalesChartProps) {
                   {(isHovered || isPeak) && (
                     <div
                       className={`absolute -top-11 z-20 px-2.5 py-1 rounded-lg text-xs font-bold shadow-lg transition-all whitespace-nowrap pointer-events-none ${
-                        isPeak
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-blue-600 text-white'
+                        isPeak ? "bg-slate-900 text-white" : "bg-blue-600 text-white"
                       }`}
                     >
                       <div className="flex items-center gap-1">
@@ -76,7 +76,7 @@ export function SalesChart({ onViewReport }: SalesChartProps) {
                       </div>
                       <div
                         className={`w-2 h-2 rotate-45 mx-auto -mb-1 ${
-                          isPeak ? 'bg-slate-900' : 'bg-blue-600'
+                          isPeak ? "bg-slate-900" : "bg-blue-600"
                         }`}
                       />
                     </div>
@@ -87,17 +87,17 @@ export function SalesChart({ onViewReport }: SalesChartProps) {
                     <div
                       className={`w-full rounded-t-lg bar-fill ${
                         isPeak
-                          ? 'bg-gradient-to-t from-blue-700 to-indigo-500 shadow-md shadow-blue-500/20'
+                          ? "bg-gradient-to-t from-blue-700 to-indigo-500 shadow-md shadow-blue-500/20"
                           : isHovered
-                          ? 'bg-blue-500'
-                          : 'bg-blue-300 hover:bg-blue-400'
+                            ? "bg-blue-500"
+                            : "bg-blue-300 hover:bg-blue-400"
                       }`}
                       style={{ height: `${item.value}%` }}
                     />
                   </div>
                   <span
                     className={`text-xs mt-2 font-medium ${
-                      isPeak ? 'text-blue-700 font-bold' : 'text-slate-500'
+                      isPeak ? "text-blue-700 font-bold" : "text-slate-500"
                     }`}
                   >
                     {item.day}

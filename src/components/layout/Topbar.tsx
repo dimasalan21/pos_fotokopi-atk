@@ -1,5 +1,5 @@
-import { useState, useId } from 'react';
-import { Icon } from '@/components/ui/Icon';
+import { useState, useId } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 export interface TopbarProps {
   searchQuery: string;
@@ -18,9 +18,27 @@ export function Topbar({
   const searchInputId = useId();
 
   const notifications = [
-    { id: 1, title: 'Stok Kritis: Map Plastik Biru', desc: 'Sisa 0 pcs, segera pesan ke supplier.', time: '10 mnt lalu', unread: true },
-    { id: 2, title: 'Transaksi Berhasil', desc: 'Order #TRX-0064 sebesar Rp 180.000 sukses.', time: '25 mnt lalu', unread: false },
-    { id: 3, title: 'Pemakaian Toner Canon IR', desc: 'Toner mencapai batas minimum 1 cartridge.', time: '1 jam lalu', unread: true },
+    {
+      id: 1,
+      title: "Stok Kritis: Map Plastik Biru",
+      desc: "Sisa 0 pcs, segera pesan ke supplier.",
+      time: "10 mnt lalu",
+      unread: true,
+    },
+    {
+      id: 2,
+      title: "Transaksi Berhasil",
+      desc: "Order #TRX-0064 sebesar Rp 180.000 sukses.",
+      time: "25 mnt lalu",
+      unread: false,
+    },
+    {
+      id: 3,
+      title: "Pemakaian Toner Canon IR",
+      desc: "Toner mencapai batas minimum 1 cartridge.",
+      time: "1 jam lalu",
+      unread: true,
+    },
   ];
 
   return (
@@ -62,7 +80,7 @@ export function Topbar({
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={() => onSearchChange("")}
                 className="text-slate-400 hover:text-slate-600"
               >
                 <Icon name="x" size={14} />
@@ -106,7 +124,7 @@ export function Topbar({
                     <div
                       key={n.id}
                       className={`py-2.5 px-2 rounded-xl transition ${
-                        n.unread ? 'bg-blue-50/50' : 'hover:bg-slate-50'
+                        n.unread ? "bg-blue-50/50" : "hover:bg-slate-50"
                       }`}
                     >
                       <div className="flex items-start justify-between">
@@ -119,7 +137,7 @@ export function Topbar({
                 </div>
                 <button
                   onClick={() => {
-                    alert('Semua notifikasi ditandai dibaca.');
+                    alert("Semua notifikasi ditandai dibaca.");
                     setShowNotifications(false);
                   }}
                   className="w-full mt-3 py-1.5 text-center text-xs font-semibold text-blue-600 hover:text-blue-700 border-t border-slate-100 pt-2"

@@ -1,4 +1,4 @@
-import { Icon } from '@/components/ui/Icon';
+import { Icon } from "@/components/ui/Icon";
 
 export interface AbcDonutCardProps {
   onViewAbc: () => void;
@@ -17,7 +17,7 @@ export function AbcDonutCard({ onViewAbc }: AbcDonutCardProps) {
             aria-label="Info Analisis ABC"
             onClick={() =>
               alert(
-                'Analisis ABC: Klasifikasi nilai barang berdasarkan omzet penjualan. Kelas A (70%), Kelas B (20%), Kelas C (10%).'
+                "Analisis ABC: Klasifikasi nilai barang berdasarkan omzet penjualan. Kelas A (70%), Kelas B (20%), Kelas C (10%).",
               )
             }
             className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition"
@@ -86,7 +86,9 @@ export function AbcDonutCard({ onViewAbc }: AbcDonutCardProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
               <div>
                 <span className="text-xs font-bold text-slate-800">Kelas A</span>
-                <span className="text-[11px] text-slate-500 block">Prioritas Tinggi (Kertas & Toner)</span>
+                <span className="text-[11px] text-slate-500 block">
+                  Prioritas Tinggi (Kertas & Toner)
+                </span>
               </div>
             </div>
             <div className="text-right">
@@ -100,7 +102,9 @@ export function AbcDonutCard({ onViewAbc }: AbcDonutCardProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
               <div>
                 <span className="text-xs font-bold text-slate-800">Kelas B</span>
-                <span className="text-[11px] text-slate-500 block">Prioritas Sedang (ATK Reguler)</span>
+                <span className="text-[11px] text-slate-500 block">
+                  Prioritas Sedang (ATK Reguler)
+                </span>
               </div>
             </div>
             <div className="text-right">
@@ -114,7 +118,9 @@ export function AbcDonutCard({ onViewAbc }: AbcDonutCardProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               <div>
                 <span className="text-xs font-bold text-slate-800">Kelas C</span>
-                <span className="text-[11px] text-slate-500 block">Prioritas Rendah (Aksesoris)</span>
+                <span className="text-[11px] text-slate-500 block">
+                  Prioritas Rendah (Aksesoris)
+                </span>
               </div>
             </div>
             <div className="text-right">

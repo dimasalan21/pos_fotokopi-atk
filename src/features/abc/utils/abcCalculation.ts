@@ -1,13 +1,13 @@
 /**
  * Analisis ABC (ABC Inventory Classification Logic)
- * 
+ *
  * Prinsip Pareto 80/20:
  * - Kelas A: Menghasilkan akumulasi nilai pemakaian hingga ~70% (Prioritas Tertinggi)
  * - Kelas B: Menghasilkan akumulasi nilai pemakaian berikutnya 70% s/d 90% (Prioritas Sedang)
  * - Kelas C: Menghasilkan sisa akumulasi nilai pemakaian 90% s/d 100% (Prioritas Rendah)
  */
 
-import type { AbcRawItem, AbcClassifiedItem } from '@/features/abc/constants/abcData';
+import type { AbcRawItem, AbcClassifiedItem } from "@/features/abc/constants/abcData";
 
 export function calculateAbcClassification(items: readonly AbcRawItem[]): AbcClassifiedItem[] {
   // 1. Urutkan item berdasarkan nilai pemakaian terbesar (descending)
@@ -25,25 +25,25 @@ export function calculateAbcClassification(items: readonly AbcRawItem[]): AbcCla
     cumulativeValue += item.annualValue;
     const cumPctNumber = Math.round((cumulativeValue / totalValue) * 100);
 
-    let cls: 'A' | 'B' | 'C' = 'C';
-    let rec = 'Pemesanan minimum berkala';
+    let cls: "A" | "B" | "C" = "C";
+    let rec = "Pemesanan minimum berkala";
 
     if (cumPctNumber <= 72) {
-      cls = 'A';
-      rec = index === 0 ? 'Kontrol harian, safety stock ketat' : 'Order mingguan otomatis';
+      cls = "A";
+      rec = index === 0 ? "Kontrol harian, safety stock ketat" : "Order mingguan otomatis";
     } else if (cumPctNumber <= 90) {
-      cls = 'B';
-      rec = 'Review bulanan normal & pemesanan terencana';
+      cls = "B";
+      rec = "Review bulanan normal & pemesanan terencana";
     } else {
-      cls = 'C';
-      rec = 'Pemesanan borongan 2-3 bulan sekali';
+      cls = "C";
+      rec = "Pemesanan borongan 2-3 bulan sekali";
     }
 
     return {
       rank: index + 1,
       name: item.name,
       cls,
-      value: `Rp ${item.annualValue.toLocaleString('id-ID')}`,
+      value: `Rp ${item.annualValue.toLocaleString("id-ID")}`,
       cumPct: `${cumPctNumber}%`,
       rec,
     };

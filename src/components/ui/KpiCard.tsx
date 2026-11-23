@@ -1,30 +1,22 @@
-import type { IconName } from '@/types/icons';
-import { Icon } from '@/components/ui/Icon';
+import type { IconName } from "@/types/icons";
+import { Icon } from "@/components/ui/Icon";
 
 export interface KpiCardProps {
   label: string;
   value: string;
   note: string;
   icon: IconName;
-  tone: 'blue' | 'emerald' | 'violet' | 'amber';
+  tone: "blue" | "emerald" | "violet" | "amber";
   down?: boolean;
   highlight?: boolean;
 }
 
-export function KpiCard({
-  label,
-  value,
-  note,
-  icon,
-  tone,
-  down,
-  highlight,
-}: KpiCardProps) {
+export function KpiCard({ label, value, note, icon, tone, down, highlight }: KpiCardProps) {
   const toneClasses = {
-    blue: 'bg-blue-50 text-blue-600 border-blue-100',
-    emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-    violet: 'bg-violet-50 text-violet-600 border-violet-100',
-    amber: 'bg-amber-50 text-amber-600 border-amber-100',
+    blue: "bg-blue-50 text-blue-600 border-blue-100",
+    emerald: "bg-emerald-50 text-emerald-600 border-emerald-100",
+    violet: "bg-violet-50 text-violet-600 border-violet-100",
+    amber: "bg-amber-50 text-amber-600 border-amber-100",
   };
 
   if (highlight) {
@@ -62,10 +54,12 @@ export function KpiCard({
         <div className="flex items-center gap-1.5">
           <span
             className={`px-2 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
-              down ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'
+              down
+                ? "bg-rose-50 text-rose-600 border border-rose-100"
+                : "bg-emerald-50 text-emerald-600 border border-emerald-100"
             }`}
           >
-            <span>{down ? '↓ 8,2%' : '↑ 12,5%'}</span>
+            <span>{down ? "↓ 8,2%" : "↑ 12,5%"}</span>
           </span>
           <button
             aria-label={`Opsi ${label}`}
@@ -79,7 +73,9 @@ export function KpiCard({
         <p className="text-xs font-medium text-slate-500">{label}</p>
         <h3 className="text-2xl font-bold tracking-tight text-slate-900 mt-1 mb-2">{value}</h3>
         <p className="text-xs text-slate-500 flex items-center gap-1.5">
-          <span className={`inline-block w-1.5 h-1.5 rounded-full ${down ? 'bg-rose-500' : 'bg-emerald-500'}`} />
+          <span
+            className={`inline-block w-1.5 h-1.5 rounded-full ${down ? "bg-rose-500" : "bg-emerald-500"}`}
+          />
           {note}
         </p>
       </div>

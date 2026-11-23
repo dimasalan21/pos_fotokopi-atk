@@ -1,6 +1,6 @@
-import { transactions } from '@/features/finance/constants/financeData';
-import { FinanceSummaryCards } from '@/features/finance/components/FinanceSummaryCards';
-import { CashflowList } from '@/features/finance/components/CashflowList';
+import { transactions } from "@/features/finance/constants/financeData";
+import { FinanceSummaryCards } from "@/features/finance/components/FinanceSummaryCards";
+import { CashflowList } from "@/features/finance/components/CashflowList";
 
 export function FinancePage() {
   return (
@@ -8,7 +8,7 @@ export function FinancePage() {
       <FinanceSummaryCards />
       <CashflowList
         transactions={transactions}
-        onAddTransaction={() => alert('+ Tambah Transaksi Keuangan Kas Masuk / Keluar.')}
+        onAddTransaction={() => alert("+ Tambah Transaksi Keuangan Kas Masuk / Keluar.")}
       />
     </div>
   );

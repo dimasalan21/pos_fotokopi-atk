@@ -1,5 +1,5 @@
-import { Icon } from '@/components/ui/Icon';
-import { criticalStock } from '@/features/dashboard/constants/dashboardData';
+import { Icon } from "@/components/ui/Icon";
+import { criticalStock } from "@/features/dashboard/constants/dashboardData";
 
 export interface CriticalStockTableProps {
   onRestock: () => void;
@@ -44,14 +44,14 @@ export function CriticalStockTable({ onRestock }: CriticalStockTableProps) {
                   <td className="py-3 px-3 text-right">
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                        item.status === 'Habis'
-                          ? 'bg-rose-100 text-rose-700 border border-rose-200'
-                          : 'bg-amber-100 text-amber-800 border border-amber-200'
+                        item.status === "Habis"
+                          ? "bg-rose-100 text-rose-700 border border-rose-200"
+                          : "bg-amber-100 text-amber-800 border border-amber-200"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          item.status === 'Habis' ? 'bg-rose-600' : 'bg-amber-600'
+                          item.status === "Habis" ? "bg-rose-600" : "bg-amber-600"
                         }`}
                       />
                       {item.status}

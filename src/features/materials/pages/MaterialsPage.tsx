@@ -1,6 +1,6 @@
-import { Icon } from '@/components/ui/Icon';
-import { materials } from '@/features/materials/constants/materialData';
-import { MaterialCard } from '@/features/materials/components/MaterialCard';
+import { Icon } from "@/components/ui/Icon";
+import { materials } from "@/features/materials/constants/materialData";
+import { MaterialCard } from "@/features/materials/components/MaterialCard";
 
 export function MaterialsPage() {
   return (
@@ -13,7 +13,7 @@ export function MaterialsPage() {
           </p>
         </div>
         <button
-          onClick={() => alert('Log pencatatan pemakaian bahan harian dibuka.')}
+          onClick={() => alert("Log pencatatan pemakaian bahan harian dibuka.")}
           className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-2 shadow-sm transition"
         >
           <Icon name="plus" size={16} />

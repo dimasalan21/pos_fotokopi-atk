@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import type { MenuLabel } from '@/types/navigation';
-import { Icon } from '@/components/ui/Icon';
-import { KpiCard } from '@/components/ui/KpiCard';
-import { SalesChart } from '@/features/dashboard/components/SalesChart';
-import { AbcDonutCard } from '@/features/dashboard/components/AbcDonutCard';
-import { TopProductsTable } from '@/features/dashboard/components/TopProductsTable';
-import { CriticalStockTable } from '@/features/dashboard/components/CriticalStockTable';
+import { useState } from "react";
+import type { MenuLabel } from "@/types/navigation";
+import { Icon } from "@/components/ui/Icon";
+import { KpiCard } from "@/components/ui/KpiCard";
+import { SalesChart } from "@/features/dashboard/components/SalesChart";
+import { AbcDonutCard } from "@/features/dashboard/components/AbcDonutCard";
+import { TopProductsTable } from "@/features/dashboard/components/TopProductsTable";
+import { CriticalStockTable } from "@/features/dashboard/components/CriticalStockTable";
 
 export interface DashboardPageProps {
   onNavigate: (page: MenuLabel) => void;
 }
 
 export function DashboardPage({ onNavigate }: DashboardPageProps) {
-  const [period, setPeriod] = useState('Hari ini');
+  const [period, setPeriod] = useState("Hari ini");
 
   return (
     <div className="space-y-6">
@@ -55,7 +55,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       </div>
 
       {/* KPI Cards Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Statistik Toko">
+      <section
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        aria-label="Statistik Toko"
+      >
         <KpiCard
           label="Omzet Hari Ini"
           value="Rp 1.250.000"
@@ -90,17 +93,17 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
       {/* Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <SalesChart onViewReport={() => onNavigate('Laporan')} />
-        <AbcDonutCard onViewAbc={() => onNavigate('Analisis ABC')} />
+        <SalesChart onViewReport={() => onNavigate("Laporan")} />
+        <AbcDonutCard onViewAbc={() => onNavigate("Analisis ABC")} />
       </section>
 
       {/* Tables Grid: Barang Terlaris & Stok Kritis */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <TopProductsTable
-          onViewAll={() => onNavigate('Barang & Stok')}
-          onNewSale={() => onNavigate('Kasir')}
+          onViewAll={() => onNavigate("Barang & Stok")}
+          onNewSale={() => onNavigate("Kasir")}
         />
-        <CriticalStockTable onRestock={() => onNavigate('Barang & Stok')} />
+        <CriticalStockTable onRestock={() => onNavigate("Barang & Stok")} />
       </section>
     </div>
   );

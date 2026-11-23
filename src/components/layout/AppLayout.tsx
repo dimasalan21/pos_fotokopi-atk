@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import type { MenuLabel } from '@/types/navigation';
-import { menu } from '@/types/navigation';
-import { Sidebar } from '@/components/layout/Sidebar';
-import { Topbar } from '@/components/layout/Topbar';
-import { Icon } from '@/components/ui/Icon';
+import { useState } from "react";
+import type { MenuLabel } from "@/types/navigation";
+import { menu } from "@/types/navigation";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { Topbar } from "@/components/layout/Topbar";
+import { Icon } from "@/components/ui/Icon";
 
 export interface AppLayoutProps {
   active: MenuLabel;
@@ -40,7 +40,7 @@ export function AppLayout({
       {/* Mobile Sidebar Drawer */}
       <div
         className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 transform transition-transform duration-300 ease-in-out lg:hidden ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <Sidebar
@@ -56,7 +56,7 @@ export function AppLayout({
           searchQuery={searchQuery}
           onSearchChange={onSearchChange}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onNavigateProfile={() => onNavigate('Pengguna')}
+          onNavigateProfile={() => onNavigate("Pengguna")}
         />
 
         {/* Mobile Horizontal Navigation Tabs */}
@@ -67,8 +67,8 @@ export function AppLayout({
               onClick={() => onNavigate(item.label)}
               className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
                 active === item.label
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
               <Icon name={item.icon} size={14} />
@@ -78,9 +78,7 @@ export function AppLayout({
         </div>
 
         {/* Content Container */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full">
-          {children}
-        </main>
+        <main className="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full">{children}</main>
 
         {/* Clean Footer */}
         <footer className="border-t border-slate-200/80 bg-white py-4 px-8 text-center text-xs text-slate-400">

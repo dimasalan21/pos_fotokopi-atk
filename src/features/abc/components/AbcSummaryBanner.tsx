@@ -3,8 +3,8 @@ export function AbcSummaryBanner() {
     <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-6 rounded-2xl shadow-md">
       <h2 className="text-xl font-bold">Analisis ABC (Prinsip Pareto Inventaris)</h2>
       <p className="text-xs text-blue-200 mt-1 max-w-2xl leading-relaxed">
-        Metode pengendalian stok berdasarkan nilai pemakaian dan kontribusi pendapatan.
-        Membantu TokoKu memprioritaskan modal kerja agar perputaran barang selalu optimal.
+        Metode pengendalian stok berdasarkan nilai pemakaian dan kontribusi pendapatan. Membantu
+        TokoKu memprioritaskan modal kerja agar perputaran barang selalu optimal.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">

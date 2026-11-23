@@ -1,5 +1,5 @@
-import { Icon } from '@/components/ui/Icon';
-import type { AbcClassifiedItem } from '@/features/abc/constants/abcData';
+import { Icon } from "@/components/ui/Icon";
+import type { AbcClassifiedItem } from "@/features/abc/constants/abcData";
 
 export interface AbcTableProps {
   items: readonly AbcClassifiedItem[];
@@ -39,18 +39,20 @@ export function AbcTable({ items, onExport }: AbcTableProps) {
                 <td className="py-3 px-4 text-center">
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
-                      item.cls === 'A'
-                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                        : item.cls === 'B'
-                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                        : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                      item.cls === "A"
+                        ? "bg-blue-100 text-blue-800 border border-blue-200"
+                        : item.cls === "B"
+                          ? "bg-amber-100 text-amber-800 border border-amber-200"
+                          : "bg-emerald-100 text-emerald-800 border border-emerald-200"
                     }`}
                   >
                     Kelas {item.cls}
                   </span>
                 </td>
                 <td className="py-3 px-4 text-right font-bold text-slate-900">{item.value}</td>
-                <td className="py-3 px-4 text-center font-semibold text-slate-600">{item.cumPct}</td>
+                <td className="py-3 px-4 text-center font-semibold text-slate-600">
+                  {item.cumPct}
+                </td>
                 <td className="py-3 px-4 text-slate-600">{item.rec}</td>
               </tr>
             ))}
