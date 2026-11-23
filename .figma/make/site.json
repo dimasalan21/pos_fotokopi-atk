@@ -1,0 +1,10 @@
+{
+  "description": "Provides a digital experience designed to match the supplied PDF, helping users access its information in a clear, convenient format.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
