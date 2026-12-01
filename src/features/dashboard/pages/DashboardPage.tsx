@@ -94,7 +94,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       {/* Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <SalesChart onViewReport={() => onNavigate("Laporan")} />
-        <AbcDonutCard onViewAbc={() => onNavigate("Analisis ABC")} />
+        <AbcDonutCard onViewAbc={() => onNavigate("Klasifikasi ABC")} />
       </section>
 
       {/* Tables Grid: Barang Terlaris & Stok Kritis */}

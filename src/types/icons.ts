@@ -23,4 +23,7 @@ export type IconName =
   | "download"
   | "refresh"
   | "eye"
-  | "trash";
+  | "trash"
+  | "logout"
+  | "lock"
+  | "history";
